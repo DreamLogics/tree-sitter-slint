@@ -2519,6 +2519,27 @@
         {
           "type": "SYMBOL",
           "name": "struct_block"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "optional_type"
+        }
+      ]
+    },
+    "optional_type": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "FIELD",
+          "name": "type",
+          "content": {
+            "type": "SYMBOL",
+            "name": "type"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "?"
         }
       ]
     },
@@ -2737,6 +2758,10 @@
           {
             "type": "SYMBOL",
             "name": "unary_expression"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "unwrap_expression"
           },
           {
             "type": "SYMBOL",
@@ -3174,6 +3199,27 @@
         ]
       }
     },
+    "unwrap_expression": {
+      "type": "PREC_LEFT",
+      "value": 17,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "FIELD",
+            "name": "expr",
+            "content": {
+              "type": "SYMBOL",
+              "name": "expression"
+            }
+          },
+          {
+            "type": "STRING",
+            "value": "!"
+          }
+        ]
+      }
+    },
     "binary_expression": {
       "type": "PREC_LEFT",
       "value": 1,
@@ -3195,6 +3241,10 @@
           {
             "type": "SYMBOL",
             "name": "_mult_binary_expression"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "_null_coalesce_binary_expression"
           }
         ]
       }
@@ -3278,7 +3328,7 @@
       "members": [
         {
           "type": "PREC_LEFT",
-          "value": 4,
+          "value": 6,
           "content": {
             "type": "SEQ",
             "members": [
@@ -3311,7 +3361,7 @@
         },
         {
           "type": "PREC_LEFT",
-          "value": 3,
+          "value": 5,
           "content": {
             "type": "SEQ",
             "members": [
@@ -3343,6 +3393,43 @@
           }
         }
       ]
+    },
+    "null_coalesce": {
+      "type": "STRING",
+      "value": "??"
+    },
+    "_null_coalesce_binary_expression": {
+      "type": "PREC_RIGHT",
+      "value": 4,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "FIELD",
+            "name": "left",
+            "content": {
+              "type": "SYMBOL",
+              "name": "expression"
+            }
+          },
+          {
+            "type": "FIELD",
+            "name": "op",
+            "content": {
+              "type": "SYMBOL",
+              "name": "null_coalesce"
+            }
+          },
+          {
+            "type": "FIELD",
+            "name": "right",
+            "content": {
+              "type": "SYMBOL",
+              "name": "expression"
+            }
+          }
+        ]
+      }
     },
     "_mult_binary_expression": {
       "type": "PREC_LEFT",
@@ -5485,6 +5572,10 @@
         }
       ]
     },
+    "null_value": {
+      "type": "STRING",
+      "value": "null"
+    },
     "string_value": {
       "type": "SYMBOL",
       "name": "_string"
@@ -5650,6 +5741,10 @@
         {
           "type": "SYMBOL",
           "name": "bool_value"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "null_value"
         },
         {
           "type": "SYMBOL",
